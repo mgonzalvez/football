@@ -28,8 +28,7 @@ Personal project — completely separate from Apple work.
 
 - `.npmrc` pins `registry=https://registry.npmjs.org`. This repo *does* have npm
   dependencies (`site/`), so the pin is load-bearing: without it, an `npm install`
-  on the work Mac writes Apple-mirror (`npm.apple.com`,
-  `artifacts.apple.com/artifactory/...`) `resolved` URLs into
+  on the work Mac writes the corporate mirror `resolved` URLs into
   `package-lock.json`, and GitHub Actions fails with `ENOTFOUND`.
 - Audit before pushing: `../scripts/check-registry.sh` (add `--fix` to normalize).
 - No work credentials, internal hostnames, proprietary assets, or confidential
