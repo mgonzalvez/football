@@ -26,7 +26,6 @@
     {"name":"Eddy Pineiro","team":"SF","position":"K","slot":"K","projection":7.13,"bye":8,"status":"","opponent":"@ LAR"},
     {"name":"Ravens","team":"BAL","position":"DEF","slot":"DEF","projection":5.68,"bye":13,"status":"","opponent":"@ IND"}
   ],
-  "survivor": {"pick":"JAX","strikes":0,"eliminated":false,"usedTeams":[],"reuseRuleConfirmed":false,"deadline":"2026-09-09T17:15:00-07:00"},
   "pickemConfirmed": false,
   "games": [
     {"away":"NE","home":"SEA","favorite":"SEA","spread":3.5,"pick":"NE","kickoff":"2026-09-09T17:20:00-07:00"},
@@ -48,7 +47,6 @@
   ],
   "sources": [
     {"label":"Yahoo fantasy roster · supplied screenshot","url":"https://football.fantasysports.yahoo.com/f1/1372068/6","type":"snapshot"},
-    {"label":"Yahoo survivor · supplied screenshot","url":"https://football.fantasysports.yahoo.com/survival/29886/4/","type":"snapshot"},
     {"label":"Yahoo pick’em · conflicting supplied snapshots","url":"https://football.fantasysports.yahoo.com/pickem/38375/5","type":"snapshot"}
   ]
 }

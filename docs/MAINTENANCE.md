@@ -6,7 +6,7 @@
 | --- | --- |
 | `site/app/page.tsx` | Static route wrapper |
 | `site/app/dashboard.tsx` | Navigation, overview, browser persistence, imports and optional WebMCP registration |
-| `site/app/views.tsx` | Lineup, waivers/trades, survivor, pick’em, analyst and update screens |
+| `site/app/views.tsx` | Lineup, waivers/trades, pick’em, analyst and update screens |
 | `site/app/globals.css` | Theme, layout, responsive styles |
 | `site/app/layout.tsx` | Page metadata and favicon path |
 | `site/lib/football.ts` | Import validation, legal swaps, projection optimizer, deadlines and rule-based answers |

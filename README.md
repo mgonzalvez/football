@@ -1,6 +1,6 @@
 # Metlife Crisis
 
-A personal fantasy football dashboard for Martin’s family league, survivor pool, and against-the-spread pick’em. Built for https://github.com/mgonzalvez/football and GitHub Pages at https://mgonzalvez.github.io/football/.
+A personal fantasy football dashboard for Martin’s family league and the against-the-spread pick’em. Built for https://github.com/mgonzalvez/football and GitHub Pages at https://mgonzalvez.github.io/football/.
 
 ## Documentation
 
@@ -26,7 +26,7 @@ Open the local URL printed by the server. Development runs at `/`; the productio
 - Weekly matchup and snapshot-based briefing.
 - Legal starter/bench swaps and highest-projection lineup scenarios using half-PPR Yahoo projections.
 - Search and position filters for 50 available-player snapshots; trade rules and missing-data guidance.
-- Survivor and pick’em scenario planning, with separate lock rules and browser-local persistence.
+- Pick’em scenario planning, with per-game lock rules and browser-local persistence.
 - Saved-report assistant with a copyable context prompt for fresh external research.
 - Validated weekly JSON import/export and browser-local archive.
 
@@ -34,7 +34,7 @@ The site does not submit Yahoo changes, fetch live scores, monitor news, or prov
 
 ## Weekly updates
 
-1. Add roster, matchup, available-player, survivor and pick’em screenshots to the local `data ` folder (the existing name has a trailing space).
+1. Add roster, matchup, available-player and pick’em screenshots to the local `data ` folder (the existing name has a trailing space).
 2. Request an update session to transcribe the data, verify current relevant sources, and prepare analysis. Raw screenshots must stay local.
 3. Import does not update the separate waiver pool, hardcoded Week 1 labels or tiebreaker prose. Those currently require source edits; see the weekly guide.
 4. The canonical bundled snapshot is `site/lib/data/weekly-snapshot.json`. Update the two available-player JSON files alongside it as needed. Historical point totals are explicitly not weekly projections.

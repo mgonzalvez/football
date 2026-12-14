@@ -3,7 +3,6 @@ import { useState, useEffect } from 'react';
 import {
   Lineup,
   Waivers,
-  Survivor,
   Pickem,
   Analyst,
   Updates,
@@ -20,12 +19,10 @@ import {
   LayoutDashboard,
   Users,
   ArrowLeftRight,
-  ShieldCheck,
   ListChecks,
   Sparkles,
   RefreshCw,
   ArrowUpRight,
-  Clock,
   ChevronRight,
   Trophy,
   CalendarDays,
@@ -47,7 +44,6 @@ const nav = [
   { id: 'overview', label: 'This week', icon: LayoutDashboard },
   { id: 'lineup', label: 'Lineup lab', icon: Users },
   { id: 'waivers', label: 'Waivers & trades', icon: ArrowLeftRight },
-  { id: 'survivor', label: 'Survivor', icon: ShieldCheck },
   { id: 'pickem', label: 'Pick’em', icon: ListChecks },
   { id: 'analyst', label: 'Ask the analyst', icon: Sparkles },
   { id: 'updates', label: 'Updates & history', icon: RefreshCw },
@@ -123,10 +119,6 @@ const titles: Record<string, [string, string]> = {
     'Big decisions. Preferably before the opening whistle.',
   ],
   waivers: ['Waivers & trades', 'A little roster therapy. No waiting room.'],
-  survivor: [
-    'Survivor',
-    'Survive and advance. Leave the crisis to the stadium.',
-  ],
   pickem: ['Pick’em', 'Read between the lines. Especially the point spreads.'],
   analyst: ['Ask the analyst', 'Your playbook, explained.'],
   updates: ['Updates & history', 'Fresh screenshots. Clearer Sundays.'],
@@ -137,7 +129,6 @@ export default function Home() {
     [data, setData] = useState<Snapshot>(snapshot),
     [archives, setArchives] = useState<Snapshot[]>([snapshot]),
     [drafts, setDrafts] = useState<Record<string, Record<string, string>>>({}),
-    [survivorDrafts, setSurvivorDrafts] = useState<Record<string, string>>({}),
     [ready, setReady] = useState(false),
     [now, setNow] = useState(0),
     [storageMsg, setStorageMsg] = useState('');
@@ -153,8 +144,6 @@ export default function Home() {
         setData(checked);
         setArchives(x.archives.map(validateSnapshot));
         if (x.drafts && typeof x.drafts === 'object') setDrafts(x.drafts);
-        if (x.survivorDrafts && typeof x.survivorDrafts === 'object')
-          setSurvivorDrafts(x.survivorDrafts);
       }
     } catch {
       setStorageMsg(
@@ -169,14 +158,14 @@ export default function Home() {
     try {
       localStorage.setItem(
         storageKey,
-        JSON.stringify({ data, archives, drafts, survivorDrafts }),
+        JSON.stringify({ data, archives, drafts }),
       );
     } catch {
       setStorageMsg(
         'Browser storage is unavailable. Export your snapshot to keep a copy.',
       );
     }
-  }, [data, archives, drafts, survivorDrafts, ready]);
+  }, [data, archives, drafts, ready]);
   useEffect(() => {
     const context = (
       document as unknown as {
@@ -208,7 +197,6 @@ export default function Home() {
               season: data.season,
               updatedAt: data.updatedAt,
               roster: data.roster,
-              survivor: data.survivor,
               games: data.games,
             }),
           },
@@ -315,16 +303,6 @@ export default function Home() {
             <Lineup key={weekKey + data.updatedAt} data={data} />
           )}
           {view === 'waivers' && <Waivers data={data} />}
-          {view === 'survivor' && (
-            <Survivor
-              data={data}
-              draft={survivorDrafts[weekKey] || ''}
-              onDraft={(v) =>
-                setSurvivorDrafts((d) => ({ ...d, [weekKey]: v }))
-              }
-              now={now}
-            />
-          )}
           {view === 'pickem' && (
             <Pickem
               data={data}
@@ -406,31 +384,6 @@ function Overview({
         </section>
         <section className="panel panel-pad">
           <div className="panel-head">
-            <span className="eyebrow">Survivor</span>
-            <ShieldCheck size={20} className="green-text" />
-          </div>
-          <div className="big-value">
-            {data.survivor.pick}{' '}
-            <span className="pill green">
-              {data.survivor.eliminated ? 'Eliminated' : 'Active snapshot'}
-            </span>
-          </div>
-          <p className="small">
-            Your Week {data.week} selection
-            <br />
-            Metlife Crisis · FourthandLong
-          </p>
-          <div className="card-bottom">
-            <span className="small">
-              {data.survivor.strikes} strikes · 1 eliminates
-            </span>
-            <button className="link" onClick={() => setView('survivor')}>
-              View pick <ChevronRight size={15} />
-            </button>
-          </div>
-        </section>
-        <section className="panel panel-pad">
-          <div className="panel-head">
             <span className="eyebrow">Pick’em</span>
             <ListChecks size={20} className="muted" />
           </div>
@@ -480,8 +433,8 @@ function Overview({
               `Your starting lineup projects ${total(data.roster).toFixed(2)} points. Explore legal swaps in the Lineup Lab; fresh news can change the decision.`,
             ],
             [
-              'Survive the deadline first',
-              `Your entire survivor week locks ${pacific(data.survivor.deadline)}. Sunday picks still lock before the week’s first game.`,
+              'Check the waiver wire',
+              `Your waiver priority is ${data.waiverPriority} in a rolling list with a two-day claim period. Available-player lists are snapshots, not weekly projections — verify before claiming.`,
             ],
           ].map(([t, d], i) => (
             <div className="action-row" key={t}>
@@ -491,7 +444,7 @@ function Overview({
                 <p>{d}</p>
                 <button
                   className="link"
-                  onClick={() => setView(i === 2 ? 'survivor' : 'lineup')}
+                  onClick={() => setView(i === 2 ? 'waivers' : 'lineup')}
                 >
                   Review decision <ArrowUpRight size={15} />
                 </button>
@@ -501,13 +454,6 @@ function Overview({
         </section>
         <section className="panel panel-pad">
           <h2>On the clock</h2>
-          <div className="deadline">
-            <Clock />
-            <div>
-              <p>Survivor locks</p>
-              <small>{pacific(data.survivor.deadline)}</small>
-            </div>
-          </div>
           <div className="deadline">
             <CalendarDays />
             <div>

@@ -7,8 +7,6 @@ import {
   Download,
   Copy,
   Send,
-  ShieldCheck,
-  Clock,
   Check,
   ExternalLink,
 } from 'lucide-react';
@@ -420,131 +418,6 @@ export function Waivers({ data }: { data: Snapshot }) {
     </>
   );
 }
-export function Survivor({
-  data,
-  draft,
-  onDraft,
-  now,
-}: {
-  data: Snapshot;
-  draft: string;
-  onDraft: (v: string) => void;
-  now: number;
-}) {
-  const locked = now >= new Date(data.survivor.deadline).getTime();
-  return (
-    <>
-      <div className="two-col">
-        <section className="panel panel-pad matchup">
-          <div className="panel-head">
-            <h2>Stay in the game</h2>
-            <span
-              className={`pill ${data.survivor.eliminated ? 'red' : 'green'}`}
-            >
-              {data.survivor.eliminated ? 'Eliminated' : 'Active in snapshot'}
-            </span>
-          </div>
-          <div className="big-value">
-            <ShieldCheck size={34} />
-            {data.survivor.pick}
-            <small>Imported selection</small>
-          </div>
-          <p className="small">
-            {data.survivor.strikes} strikes · One strike eliminates · Playoffs
-            included
-          </p>
-          <div className="card-bottom">
-            <SourceLink data={data} index={1} />
-            <span className="pill amber">
-              {locked ? 'Deadline passed' : 'Weekly lock'}
-            </span>
-          </div>
-        </section>
-        <section className="panel panel-pad">
-          <h2>One deadline for the whole week</h2>
-          <div className="deadline">
-            <Clock />
-            <div>
-              <p>{pacific(data.survivor.deadline)}</p>
-              <small>Five minutes before the week’s first game</small>
-            </div>
-          </div>
-          <p className="small" style={{ marginTop: 18 }}>
-            A Sunday selection still locks before the first kickoff of the week.
-            Confirm your pick in Yahoo.
-          </p>
-          <div className="note" style={{ marginTop: 18 }}>
-            Team-reuse and playoff reset rules need confirmation. The planner
-            flags previously used teams without assuming eligibility.
-          </div>
-        </section>
-      </div>
-      <section className="panel panel-pad" style={{ margin: '22px 0' }}>
-        <div className="section-top">
-          <h2>Your season path</h2>
-          <span className="small">Week {data.week} · snapshot</span>
-        </div>
-        <div className="history-strip">
-          {Array.from({ length: 18 }, (_, i) => (
-            <div
-              key={i}
-              className={`week-cell ${i + 1 === data.week ? 'selected' : ''}`}
-            >
-              WK {i + 1}
-              <b>{i + 1 === data.week ? data.survivor.pick : '—'}</b>
-            </div>
-          ))}
-        </div>
-        <p className="small">
-          Used teams:{' '}
-          {data.survivor.usedTeams.length
-            ? data.survivor.usedTeams.join(', ')
-            : 'None recorded'}
-          . Earlier results appear when supplied in a weekly update.
-        </p>
-      </section>
-      <div className="section-top">
-        <h2>Explore this week’s options</h2>
-        <span className="pill">Local scenario: {draft || 'none'}</span>
-      </div>
-      <div className="note" style={{ marginBottom: 20 }}>
-        Contest spreads below are context, not win probabilities or survivor
-        recommendations. Fresh odds, injuries, pool size, and future schedules
-        are needed for a researched ranking.
-      </div>
-      <div className="game-grid">
-        {data.games.map((g) => (
-          <section className="panel game" key={g.home}>
-            <span className="small">{pacific(g.kickoff)}</span>
-            <div className="game-teams">
-              {g.away}
-              <span>AT</span>
-              {g.home}
-            </div>
-            <p className="small">
-              Screenshot favorite: {g.favorite} −{g.spread}
-            </p>
-            <div className="game-picks">
-              {[g.away, g.home].map((t) => (
-                <button
-                  key={t}
-                  disabled={locked}
-                  className={`btn ${draft === t ? 'active' : ''}`}
-                  onClick={() => onDraft(t)}
-                >
-                  {draft === t && <Check size={14} />} {t}
-                  {(data.survivor.usedTeams as string[]).includes(t)
-                    ? ' · used'
-                    : ''}
-                </button>
-              ))}
-            </div>
-          </section>
-        ))}
-      </div>
-    </>
-  );
-}
 export function Pickem({
   data,
   drafts,
@@ -571,7 +444,7 @@ export function Pickem({
             No confidence points · All weeks count · No playoffs
           </p>
         </div>
-        <SourceLink data={data} index={2} />
+        <SourceLink data={data} index={1} />
       </div>
       <div className="game-grid">
         {data.games.map((g) => {
@@ -654,7 +527,7 @@ export function Analyst({ data }: { data: Snapshot }) {
     setQuestion('');
   }
   async function copy() {
-    const text = `Research my fantasy football question using current reliable sources with dates and links. Separate confirmed facts from projections. My league is 10-team half-PPR, 4-point passing TD, -1 INT, rolling waiver priority ${data.waiverPriority}. Survivor: one strike, first-game weekly lock. Pick’em: against the spread, no confidence points. Snapshot date: ${data.updatedAt}. Week ${data.week}, ${data.season}.\nQuestion: ${question || lastQuestion || 'Review my lineup and weekly decisions.'}\nRoster and current picks:\n${JSON.stringify(data, null, 2)}`;
+    const text = `Research my fantasy football question using current reliable sources with dates and links. Separate confirmed facts from projections. My league is 10-team half-PPR, 4-point passing TD, -1 INT, rolling waiver priority ${data.waiverPriority}. Pick’em: against the spread, no confidence points. Snapshot date: ${data.updatedAt}. Week ${data.week}, ${data.season}.\nQuestion: ${question || lastQuestion || 'Review my lineup and weekly decisions.'}\nRoster and current picks:\n${JSON.stringify(data, null, 2)}`;
     setPrompt(text);
     try {
       await navigator.clipboard.writeText(text);
@@ -717,7 +590,7 @@ export function Analyst({ data }: { data: Snapshot }) {
         <div className="prompt-grid">
           {[
             'Who should I start?',
-            'Explain my survivor deadline',
+            'Explain my pick’em locks',
             'What are my waiver rules?',
             'Compare McMillan and Love',
           ].map((q) => (
@@ -849,7 +722,6 @@ export function Updates({
           {[
             'Your full roster and this week’s matchup',
             'Available players with weekly projections',
-            'Survivor entry, used teams and standings',
             'Pick’em selections, contest lines and tiebreakers',
             'Other managers’ rosters for trade analysis',
           ].map((t, i) => (

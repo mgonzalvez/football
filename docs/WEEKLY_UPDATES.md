@@ -8,7 +8,6 @@ Add dated screenshots or pasted text to the local `data ` folder (the existing f
 
 - Full roster, bench/IR, weekly projections, injury tags and opponent matchup.
 - Available-player lists with selected stats period visible, waiver status and weekly projections.
-- Survivor entry, previous picks, group standings and any changed rules.
 - Pick’em saved selections, Yahoo contest spreads, kickoff times and tiebreakers.
 - Other teams’ rosters when requesting trade analysis.
 
@@ -22,7 +21,7 @@ Suggested request:
 
 | Change | Required location or action |
 | --- | --- |
-| Roster, projections, matchup, survivor entry, games, picks, source links | `site/lib/data/weekly-snapshot.json` or a validated browser import |
+| Roster, projections, matchup, games, picks, source links | `site/lib/data/weekly-snapshot.json` or a validated browser import |
 | Available-player pool | Both `site/lib/data/available-players-page-*.json` files; not part of weekly import |
 | Waiver counts/date labels and Week 1 explanatory text | Currently in `site/app/dashboard.tsx` and `site/app/views.tsx`; review during every weekly refresh |
 | Tiebreaker entries | Currently prose in `site/app/views.tsx`; not part of weekly import |
@@ -46,7 +45,7 @@ The app loads browser-saved data before the current bundled snapshot. After a de
 | --- | --- | --- |
 | Currently imported snapshot | Yes, when browser storage works | Yes |
 | Other local archived weeks | Yes | No; open and export each separately |
-| Survivor/pick’em local scenarios | Yes | No |
+| Pick’em local scenarios | Yes | No |
 | Lineup scenario swaps | No; also reset when leaving the view | No |
 | Analyst conversation | No; also resets when leaving the view | No |
 
@@ -57,6 +56,6 @@ If importing fails, the active snapshot stays unchanged. Check the file is JSON,
 ## Before using decisions
 
 - Verify injuries and game locks in Yahoo. The optimizer only maximizes supplied projections; it does not recalculate scoring from player statistics.
-- Survivor locks once per week before the first game. Pick’em locks each game separately. Tiebreakers have separate Yahoo deadlines.
+- Pick’em locks each game separately, five minutes before kickoff. Tiebreakers have separate Yahoo deadlines.
 - Lock displays use the device clock and Pacific time. Correct the device clock if a lock looks wrong.
 - Submit actual lineup changes and selections in Yahoo. The dashboard’s buttons only plan local scenarios.

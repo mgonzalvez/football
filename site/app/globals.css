@@ -329,7 +329,7 @@ h3 {
 }
 .cards {
   display: grid;
-  grid-template-columns: 1.7fr 1fr 1fr;
+  grid-template-columns: 1.7fr 1fr;
   gap: 18px;
 }
 .panel {
@@ -695,31 +695,6 @@ h3 {
   background: #254b80;
   border-color: #649aff;
 }
-.history-strip {
-  display: grid;
-  grid-template-columns: repeat(9, 1fr);
-  gap: 8px;
-  margin: 20px 0;
-}
-.week-cell {
-  padding: 14px 5px;
-  text-align: center;
-  background: #18253a;
-  border: 1px solid #2b3c57;
-  border-radius: 8px;
-  font-size: 0.75rem;
-  color: #8ea1bc;
-}
-.week-cell b {
-  display: block;
-  font-size: 0.875rem;
-  margin-top: 9px;
-  color: #c0d1ed;
-}
-.week-cell.selected {
-  background: #173c37;
-  border-color: #326b5b;
-}
 .chat-log {
   display: flex;
   flex-direction: column;
@@ -850,7 +825,7 @@ h3 {
 }
 @media (max-width: 1200px) {
   .cards {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
   }
   .matchup {
     grid-column: 1/-1;
@@ -915,9 +890,6 @@ h3 {
   }
   .swap-box {
     grid-template-columns: 1fr;
-  }
-  .history-strip {
-    grid-template-columns: repeat(6, 1fr);
   }
   .page-foot {
     flex-direction: column;

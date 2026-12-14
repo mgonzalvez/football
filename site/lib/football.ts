@@ -157,7 +157,6 @@ export function validateSnapshot(input: unknown): Snapshot {
   });
   if (new Set(games.flatMap((g) => [g.home, g.away])).size !== games.length * 2)
     throw new Error('Duplicate teams in schedule.');
-  const s = obj(x.survivor);
   const sources = arr(x.sources, 30).map((v) => {
     const s = obj(v),
       url = str(s.url, 1000);
@@ -178,14 +177,6 @@ export function validateSnapshot(input: unknown): Snapshot {
     record: str(x.record, 30),
     waiverPriority: num(x.waiverPriority, 1, 10),
     roster,
-    survivor: {
-      pick: str(s.pick, 4),
-      strikes: num(s.strikes, 0, 1),
-      eliminated: bool(s.eliminated),
-      usedTeams: arr(s.usedTeams, 32).map((v) => str(v, 4)) as never[],
-      reuseRuleConfirmed: bool(s.reuseRuleConfirmed),
-      deadline: date(s.deadline),
-    },
     pickemConfirmed: bool(x.pickemConfirmed),
     games,
     sources,
@@ -221,8 +212,6 @@ export function answerQuestion(question: string, data: Snapshot) {
         .join('\n\n') +
       '\n\nSource: your Yahoo roster screenshot. Projections are estimates; this answer does not include fresh injury research.'
     );
-  if (/surviv|strike/.test(q))
-    return `Your imported survivor selection is ${data.survivor.pick}. ${data.survivor.strikes} strikes recorded. One strike eliminates you. All picks lock ${pacific(data.survivor.deadline)}, five minutes before the first game of the week. Playoffs are included. Team reuse and playoff reset rules still need confirmation.\n\nSource: your Yahoo survivor settings screenshot.`;
   if (/waiver|add|drop/.test(q))
     return `Your waiver priority is ${data.waiverPriority} in a continual rolling list, with a two-day waiver period. The available-player lists are snapshots with multi-game totals, not weekly projections. I need updated projections and player news before ranking adds and drops.\n\nSource: your Yahoo settings and pasted available-player lists.`;
   if (/pick|spread/.test(q))

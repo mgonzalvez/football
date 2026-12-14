@@ -68,12 +68,8 @@ test('import strips extra fields and rejects unsafe source URLs', () => {
   bad.sources[0].url = 'javascript:alert(1)';
   assert.throws(() => validateSnapshot(bad));
 });
-test('pickem lock is five minutes before kickoff; survivor has a single earlier lock', () => {
+test('pickem lock is five minutes before kickoff', () => {
   assert.equal(lockTime(data.games[0].kickoff), '2026-09-10T00:15:00.000Z');
-  assert.ok(
-    Date.parse(data.survivor.deadline) <
-      Date.parse(lockTime(data.games[8].kickoff)),
-  );
 });
 test('assistant labels missing live information and compares both named players', () => {
   assert.match(

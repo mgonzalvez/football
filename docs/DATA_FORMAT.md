@@ -15,7 +15,6 @@ The working example is [the bundled snapshot](../site/lib/data/weekly-snapshot.j
 | `record` | String, up to 30 characters; retained even where not displayed |
 | `waiverPriority` | Number, 1–10; use a whole number |
 | `roster` | Array of player objects below, maximum 30; roster rules further restrict size |
-| `survivor` | Object below |
 | `pickemConfirmed` | Boolean; set true only after confirming the authoritative saved selections |
 | `games` | Up to 16 game objects below |
 | `sources` | Up to 30 source objects below |
@@ -41,21 +40,6 @@ Names must be unique. `position` is QB, RB, WR, TE, K or DEF. `slot` is one of t
 
 The optimizer excludes IR-slot players and exact status strings `O`, `IR`, `PUP-R`, `IR-R`. Questionable players remain eligible. Other status labels are not interpreted, so verify their meaning manually. A legal manual swap does not perform an injury or game-lock check.
 
-## Survivor object
-
-```json
-{
-  "pick": "JAX",
-  "strikes": 0,
-  "eliminated": false,
-  "usedTeams": [],
-  "reuseRuleConfirmed": false,
-  "deadline": "2026-09-09T17:15:00-07:00"
-}
-```
-
-All fields are required. Team strings are at most four characters; `usedTeams` allows up to 32 strings. Strikes range from 0 to 1. Use booleans for elimination and rule confirmation. The validator does not cross-check elimination against strikes or confirm reuse eligibility. The current planner flags used teams but does not enforce a reuse rule.
-
 ## Game object
 
 ```json
@@ -71,7 +55,7 @@ All fields are required. Team strings are at most four characters; `usedTeams` a
 
 Home and away must differ. Favorite must be one of the two teams. Store the spread as a nonnegative magnitude from 0 to 50; the interface adds the minus sign to the favorite. Pick must be one of the teams or `""` for unentered. A team cannot appear in more than one game in the weekly list. Keep games ordered by kickoff because the overview uses the first entry for its first-game deadline.
 
-Use ISO timestamps with explicit offsets for kickoff and survivor deadline. The parser accepts broader date strings, but timezone-free timestamps are ambiguous. Pick’em lock is calculated as kickoff minus five minutes. Store Yahoo’s contest line, not a replacement market line.
+Use ISO timestamps with explicit offsets for kickoffs. The parser accepts broader date strings, but timezone-free timestamps are ambiguous. Pick’em lock is calculated as kickoff minus five minutes. Store Yahoo’s contest line, not a replacement market line.
 
 ## Source object
 
@@ -83,7 +67,7 @@ Use ISO timestamps with explicit offsets for kickoff and survivor deadline. The 
 }
 ```
 
-Label is at most 160 characters, URL at most 1000 and type at most 30. Only HTTPS URLs are accepted. Keep the first three sources in fantasy, survivor, pick’em order: the Yahoo buttons currently use those array positions. Source links do not fetch page contents. The current source panel labels every source with the snapshot date rather than a separate publication date.
+Label is at most 160 characters, URL at most 1000 and type at most 30. Only HTTPS URLs are accepted. Keep the first two sources in fantasy, pick’em order: the Yahoo buttons currently use those array positions. Source links do not fetch page contents. The current source panel labels every source with the snapshot date rather than a separate publication date.
 
 ## Import boundaries
 
