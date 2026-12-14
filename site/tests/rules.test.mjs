@@ -29,14 +29,14 @@ const data = JSON.parse(
   ),
 );
 test('snapshot matches Yahoo starting total and survives import/export', () => {
-  assert.equal(total(data.roster), 107.95);
+  assert.equal(total(data.roster), 123.06);
   assert.deepEqual(validateSnapshot(data), data);
 });
 test('legal FLEX swap changes only slots and projection total', () => {
-  const next = swapRoster(data.roster, 'Tetairoa McMillan', 'Jeremiyah Love');
-  assert.equal(total(next), 107.9);
-  assert.equal(next.find((p) => p.name === 'Jeremiyah Love').slot, 'FLEX');
-  assert.equal(data.roster.find((p) => p.name === 'Jeremiyah Love').slot, 'BN');
+  const next = swapRoster(data.roster, 'Tetairoa McMillan', 'Jaylen Waddle');
+  assert.equal(total(next), 118.25);
+  assert.equal(next.find((p) => p.name === 'Jaylen Waddle').slot, 'FLEX');
+  assert.equal(data.roster.find((p) => p.name === 'Jaylen Waddle').slot, 'BN');
 });
 test('ineligible bench player cannot replace quarterback', () =>
   assert.throws(() =>
@@ -69,7 +69,7 @@ test('import strips extra fields and rejects unsafe source URLs', () => {
   assert.throws(() => validateSnapshot(bad));
 });
 test('pickem lock is five minutes before kickoff', () => {
-  assert.equal(lockTime(data.games[0].kickoff), '2026-09-10T00:15:00.000Z');
+  assert.equal(lockTime(data.games[0].kickoff), '2026-12-11T01:10:00.000Z');
 });
 test('assistant labels missing live information and compares both named players', () => {
   assert.match(

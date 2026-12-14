@@ -436,7 +436,7 @@ export function Pickem({
       <div className="note amber">
         {data.pickemConfirmed
           ? 'Selections confirmed in the imported weekly file.'
-          : 'Review needed: one supplied screenshot was complete and another was empty. Displayed selections come from the completed screenshot.'}{' '}
+          : 'Review needed: 14 of 15 Week 14 selections were saved at Monday’s capture; the JAX–PIT pick was still unsaved. Displayed picks come from the supplied screenshot.'}{' '}
         Local scenarios do not submit picks to Yahoo.
       </div>
       <div className="section-top" style={{ marginTop: 24 }}>
@@ -498,10 +498,11 @@ export function Pickem({
       <section className="panel panel-pad" style={{ marginTop: 22 }}>
         <h2>Tiebreakers need a separate check</h2>
         <p className="muted" style={{ marginTop: 12 }}>
-          The completed Week 1 screenshot shows Denver 17–Kansas City 14 and
-          Dallas 24–NY Giants 21; Chargers most points and Cleveland fewest.
-          These are screenshot entries, not recommendations. Confirm current
-          values and the separate tiebreaker deadlines in Yahoo.
+          Week 14 tiebreakers: Buffalo–Green Bay locked Sunday 8:20 PM ET
+          (actual 40–37); Pittsburgh–Jacksonville was due Monday 8:10 PM ET;
+          the most/fewest-points deadline passed Thursday 8:10 PM ET unentered.
+          The page showed “Not Entered” at Monday's capture — confirm your
+          entries in Yahoo. Screenshot entries, not recommendations.
         </p>
       </section>
     </>
@@ -708,7 +709,7 @@ export function Updates({
               onClick={() => {
                 onReset();
                 setMsg(
-                  'Restored the original Week 1 snapshot. Imported archives remain available.',
+                  'Restored the deployed snapshot. Imported archives remain available.',
                 );
               }}
             >
