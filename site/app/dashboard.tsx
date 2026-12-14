@@ -473,7 +473,7 @@ function Overview({
             <RefreshCw />
             <div>
               <p>Waiver list availability</p>
-              <small>All 50 players show Sep 8 waivers</small>
+              <small>107 players captured Dec 14; most show Dec 16 waivers</small>
             </div>
           </div>
           <div className="note" style={{ marginTop: 20 }}>

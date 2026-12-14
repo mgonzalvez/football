@@ -301,12 +301,13 @@ export function Waivers({ data }: { data: Snapshot }) {
                 className="muted"
                 style={{ marginTop: 12, fontSize: '.875rem' }}
               >
-                50 players across two supplied pages. Week 1 projections and
-                fresh player news are needed before ranking claims or
-                recommending drops.
+                107 players from six position-filtered Yahoo captures (Dec 14).
+                Week 14 values — actuals for completed games, projections for
+                tonight’s MNF slate. Fresh Week 15 news is needed before ranking
+                claims or recommending drops.
               </p>
               <span className="pill amber" style={{ marginTop: 15 }}>
-                Historical period unconfirmed
+                Stats: Week 14 (proj)
               </span>
             </section>
           </div>
@@ -320,7 +321,7 @@ export function Waivers({ data }: { data: Snapshot }) {
             />
             <Tabs value={pos} onValueChange={(v) => setPos(String(v))}>
               <TabsList className="filter-tabs">
-                {['ALL', 'QB', 'RB', 'WR', 'TE'].map((p) => (
+                {['ALL', 'QB', 'RB', 'WR', 'TE', 'K', 'DEF'].map((p) => (
                   <TabsTrigger key={p} value={p}>
                     {p === 'ALL' ? 'All' : p}
                   </TabsTrigger>
@@ -331,7 +332,7 @@ export function Waivers({ data }: { data: Snapshot }) {
           <section className="panel">
             <div className="panel-table-head section-top">
               <h2>{players.length} available players</h2>
-              <span className="small">Snapshot · W (Sep 8)</span>
+              <span className="small">Snapshot · Dec 14 capture</span>
             </div>
             <Table className="data-table">
               <TableHeader>
@@ -340,7 +341,7 @@ export function Waivers({ data }: { data: Snapshot }) {
                   <TableHead>Position</TableHead>
                   <TableHead>Bye</TableHead>
                   <TableHead>Status</TableHead>
-                  <TableHead className="num">Multi-game points*</TableHead>
+                  <TableHead className="num">Week 14 points*</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -376,8 +377,9 @@ export function Waivers({ data }: { data: Snapshot }) {
               </div>
             )}
             <p className="small" style={{ padding: 22 }}>
-              *Stats period was not visible in the pasted lists. These are not
-              Week 1 projections. Availability has not been refreshed.
+              *Stats period reads “Week 14 (proj)”: completed Week 14 games
+              show actual points; tonight’s MNF players show projections. Not
+              Week 15 projections. Availability is a Dec 14 snapshot, not live.
             </p>
           </section>
         </>
